@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6: The Art of Academic Discussion - Techno-Occult Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+            color: #00ff88;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Mystical background effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: mysticalPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes mysticalPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Slide container */
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            padding: 3rem;
+            background: rgba(10, 10, 30, 0.9);
+            border: 2px solid #00ff88;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3), inset 0 0 40px rgba(138, 43, 226, 0.1);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Heading styles */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #00ff88, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #ff00ff;
+            margin: 1.5rem 0 1rem 0;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin: 1rem 0 0.5rem 0;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+        }
+
+        h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: #00ff88;
+            margin: 0.8rem 0 0.4rem 0;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(0, 255, 136, 0.9), 0 0 40px rgba(255, 0, 255, 0.5); }
+        }
+
+        /* Text styles */
+        p, li {
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+            color: #b0ffb0;
+        }
+
+        strong {
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        em {
+            color: #ffff00;
+            font-style: italic;
+        }
+
+        /* Code/example boxes */
+        code, .example-box {
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid #ff00ff;
+            border-radius: 5px;
+            padding: 0.3rem 0.6rem;
+            color: #ff88ff;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .example-box {
+            display: block;
+            margin: 1rem 0;
+            padding: 1rem;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Blockquotes */
+        blockquote {
+            border-left: 4px solid #00ff88;
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #88ffaa;
+            background: rgba(0, 255, 136, 0.05);
+            padding: 1rem 1rem 1rem 1.5rem;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Exercise styling */
+        .exercise {
+            background: rgba(0, 100, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+
+        .exercise-question {
+            margin: 1rem 0;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 3px solid #00ff88;
+        }
+
+        /* Interactive elements */
+        .choice-group {
+            display: flex;
+            gap: 1rem;
+            margin: 0.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .choice {
+            background: rgba(138, 43, 226, 0.3);
+            border: 2px solid #8a2be2;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #00ff88;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .choice:hover {
+            background: rgba(138, 43, 226, 0.5);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.7);
+            transform: scale(1.05);
+        }
+
+        .choice.correct {
+            background: rgba(0, 255, 136, 0.3);
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+        }
+
+        .choice.incorrect {
+            background: rgba(255, 0, 100, 0.3);
+            border-color: #ff0066;
+            box-shadow: 0 0 20px rgba(255, 0, 100, 0.6);
+        }
+
+        input[type="text"] {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            padding: 0.8rem;
+            color: #00ff88;
+            font-family: 'Share Tech Mono', monospace;
+            width: 100%;
+            max-width: 400px;
+            font-size: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+        }
+
+        button {
+            background: linear-gradient(45deg, #8a2be2, #ff00ff);
+            border: 2px solid #ff00ff;
+            color: #ffffff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: #00ff88;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            border: 2px solid #00ff88;
+            z-index: 1000;
+        }
+
+        /* Pentagram decoration */
+        .pentagram {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 50px;
+            height: 50px;
+            opacity: 0.3;
+        }
+
+        .pentagram svg {
+            fill: none;
+            stroke: #ff00ff;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 255, 0.7));
+        }
+
+        /* Activity cards */
+        .activity-card {
+            background: rgba(138, 43, 226, 0.15);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.3);
+        }
+
+        .instruction-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        /* Feedback messages */
+        .feedback {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback.correct {
+            background: rgba(0, 255, 136, 0.2);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 0, 100, 0.2);
+            border: 2px solid #ff0066;
+            color: #ff6699;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Table styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #00ff88;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ffff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Scrollbar styling */
+        .slide::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .slide::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .slide::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #8a2be2, #ff00ff);
+            border-radius: 10px;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+        }
+
+        .slide::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff00ff, #00ffff);
+        }
+
+        /* Checkbox styling */
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 1rem;
+            cursor: pointer;
+            accent-color: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">0</span>
+    </div>
+
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="pentagram">
+                <svg viewBox="0 0 100 100">
+                    <path d="M50,5 L61,38 L95,38 L68,58 L79,91 L50,71 L21,91 L32,58 L5,38 L39,38 Z"/>
+                </svg>
+            </div>
+            <h1>⬡ Week 6 ⬡</h1>
+            <h1>The Art of Academic Discussion</h1>
+            <h2 style="text-align: center; margin-top: 2rem;">🔮 Techno-Occult Edition 🔮</h2>
+
+            <div style="text-align: center; margin-top: 3rem; font-size: 1.2rem;">
+                <p><strong>Mystical Learning Objectives:</strong></p>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✦ Master the ancient art of agreeing and disagreeing</li>
+                    <li>✦ Channel the power of active listening and rephrasing</li>
+                    <li>✦ Conjure effective prompts for AI summoning</li>
+                    <li>✦ Wield interactive discussion skills with precision</li>
+                </ul>
+            </div>
+
+            <p style="text-align: center; margin-top: 3rem; font-size: 1.1rem; color: #ff00ff;">
+                <em>"Through language, we shape reality; through discussion, we transcend dimensions."</em>
+            </p>
+        </div>
+
+        <!-- Slide 2: Overview -->
+        <div class="slide">
+            <h1>⬡ Course Overview ⬡</h1>
+
+            <div class="activity-card">
+                <h2>📜 Session 1: Agreeing and Disagreeing</h2>
+                <ul>
+                    <li><strong>Key Phrases:</strong> 8 categories of debate expressions</li>
+                    <li><strong>Activity 1:</strong> "For and Against" Debate</li>
+                    <li><strong>Exercises:</strong> coherent/consistent, agree with/match</li>
+                </ul>
+            </div>
+
+            <div class="activity-card">
+                <h2>📜 Session 2: Active Listening and Clarifying</h2>
+                <ul>
+                    <li><strong>Key Phrases:</strong> 6 categories for interactive communication</li>
+                    <li><strong>Activity 2:</strong> Structured Pair Exchanges on AI Topics</li>
+                    <li><strong>Exercises:</strong> argue/claim/pretend, highlighting drawbacks</li>
+                </ul>
+            </div>
+
+            <div class="activity-card">
+                <h2>📜 Session 3: Prompt Engineering for Academic English</h2>
+                <ul>
+                    <li><strong>Activity 3:</strong> The Language of Effective Prompts</li>
+                    <li><strong>Activity 4:</strong> Collaborative AI Discussion Practice</li>
+                    <li><strong>Exercises:</strong> assume/hypothesize/suppose, propose/recommend/suggest</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Session 1 Intro -->
+        <div class="slide">
+            <h1>⬢ Session 1 ⬢</h1>
+            <h2>Agreeing and Disagreeing</h2>
+
+            <div class="instruction-box">
+                <h3>🎯 Learning Objectives</h3>
+                <p>In this session, you will learn to:</p>
+                <ul>
+                    <li>Express your own opinion in a polite, academic manner</li>
+                    <li>Respond to others' opinions respectfully</li>
+                    <li>Use appropriate language for agreeing and disagreeing</li>
+                    <li>Build on others' ideas and challenge arguments constructively</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 2rem; text-align: center; font-size: 1.2rem;">
+                <em>"The art of disagreement is the foundation of intellectual growth."</em>
+            </p>
+        </div>
+
+        <!-- Slide 4: Key Phrases - Opening Argument -->
+        <div class="slide">
+            <h2>🗣️ Key Phrases for Academic Debate</h2>
+            <h3>1. Opening Your Argument (Presenting Your Position)</h3>
+
+            <div class="example-box">
+                <ul>
+                    <li>"I would argue that..."</li>
+                    <li>"From my perspective, ..."</li>
+                    <li>"I firmly believe that..."</li>
+                    <li>"In my opinion, ..."</li>
+                    <li>"I take the position that..."</li>
+                </ul>
+            </div>
+
+            <div class="instruction-box">
+                <h4>💡 Usage Tip:</h4>
+                <p>Use these phrases to introduce your main argument at the beginning of your turn. They signal to your audience that you're about to present your position on the topic.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Key Phrases - Agreeing -->
+        <div class="slide">
+            <h2>🗣️ Key Phrases for Academic Debate</h2>
+            <h3>2. Agreeing (Full or Partial Agreement)</h3>
+
+            <div class="example-box">
+                <h4><strong>Strong Agreement:</strong></h4>
+                <ul>
+                    <li>"I completely agree with [name]'s point about..."</li>
+                    <li>"You're absolutely right when you say..."</li>
+                    <li>"That's a very valid point."</li>
+                    <li>"I couldn't agree more."</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>Partial Agreement:</strong></h4>
+                <ul>
+                    <li>"I agree to some extent, but..."</li>
+                    <li>"While I see your point about X, I think Y is also important."</li>
+                    <li>"That's true in some cases, however..."</li>
+                    <li>"You make a good point, and I'd like to add that..."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: Key Phrases - Disagreeing -->
+        <div class="slide">
+            <h2>🗣️ Key Phrases for Academic Debate</h2>
+            <h3>3. Disagreeing Politely (Essential for Academic Discussion)</h3>
+
+            <div class="example-box">
+                <h4><strong>Soft Disagreement:</strong></h4>
+                <ul>
+                    <li>"I see what you mean, but I have a different perspective..."</li>
+                    <li>"I understand your point; however, I think..."</li>
+                    <li>"I'm not sure I entirely agree with that because..."</li>
+                    <li>"That's an interesting point, but have you considered...?"</li>
+                    <li>"I respectfully disagree because..."</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>Stronger Disagreement:</strong></h4>
+                <ul>
+                    <li>"I'm afraid I have to disagree with that."</li>
+                    <li>"I don't think that's quite accurate because..."</li>
+                    <li>"Actually, the evidence suggests otherwise..."</li>
+                    <li>"I see it differently. In my view..."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: More Key Phrases -->
+        <div class="slide">
+            <h2>🗣️ Key Phrases for Academic Debate (Continued)</h2>
+
+            <div class="example-box">
+                <h4><strong>4. Building on Others' Ideas:</strong></h4>
+                <ul>
+                    <li>"Building on what [name] just said..."</li>
+                    <li>"That connects well with my earlier point about..."</li>
+                    <li>"To expand on [name]'s argument..."</li>
+                    <li>"Following from what was mentioned..."</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>5. Justifying Your Opinion:</strong></h4>
+                <ul>
+                    <li>"I think this because..."</li>
+                    <li>"My reasoning is based on..."</li>
+                    <li>"The evidence suggests that..."</li>
+                    <li>"Research has shown that..."</li>
+                    <li>"For example, ..."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Final Key Phrases -->
+        <div class="slide">
+            <h2>🗣️ Key Phrases for Academic Debate (Final)</h2>
+
+            <div class="example-box">
+                <h4><strong>6. Challenging an Argument:</strong></h4>
+                <ul>
+                    <li>"What evidence do you have for that claim?"</li>
+                    <li>"How would you respond to the counterargument that...?"</li>
+                    <li>"But doesn't that overlook...?"</li>
+                    <li>"The weakness in that argument is..."</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>7. Conceding a Point:</strong></h4>
+                <ul>
+                    <li>"That's a fair point, but..."</li>
+                    <li>"I concede that X is true, however..."</li>
+                    <li>"You're right about that aspect, but..."</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>8. Asking for Clarification:</strong></h4>
+                <ul>
+                    <li>"Could you clarify what you mean by...?"</li>
+                    <li>"What exactly do you mean when you say...?"</li>
+                    <li>"Could you elaborate on that point?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 9: Activity 1 Instructions -->
+        <div class="slide">
+            <h1>🎭 Activity 1: "For and Against" Debate</h1>
+
+            <div class="activity-card">
+                <h3>📋 Debate Structure:</h3>
+                <ol>
+                    <li><strong>Opening statements</strong> - Each side presents their main position</li>
+                    <li><strong>Main arguments</strong> - Back-and-forth discussion</li>
+                    <li><strong>Rebuttals</strong> - Challenging opposing arguments</li>
+                    <li><strong>Closing statements</strong> - Summarizing your position</li>
+                </ol>
+            </div>
+
+            <div class="instruction-box">
+                <h3>⏰ Timing:</h3>
+                <ul>
+                    <li><strong>15 minutes:</strong> Preparation time</li>
+                    <li><strong>20 minutes:</strong> Debate time</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10: Activity 1 Motion -->
+        <div class="slide">
+            <h1>🎭 Activity 1: Debate Motion</h1>
+
+            <blockquote style="font-size: 1.3rem; text-align: center; margin: 3rem 0;">
+                "To ensure national security and prevent terrorism, governments should have the right to monitor all online communication, including private emails and messages."
+            </blockquote>
+
+            <div class="activity-card">
+                <h3>👥 Your Tasks:</h3>
+                <p><strong>Step 1 (15 min preparation):</strong></p>
+                <ul>
+                    <li>Brainstorm 3-5 main arguments supporting your position</li>
+                    <li>Anticipate the opposing side's arguments</li>
+                    <li>Prepare counterarguments and evidence</li>
+                    <li>Assign roles (who will present which arguments)</li>
+                </ul>
+
+                <p style="margin-top: 1rem;"><strong>Step 2 (20 min debate):</strong></p>
+                <ul>
+                    <li>Present your arguments clearly and logically</li>
+                    <li>Use the debate phrases from previous slides</li>
+                    <li>Listen actively to the opposing side</li>
+                    <li>Support your claims with examples or reasoning</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 11: Debate Tips -->
+        <div class="slide">
+            <h2>💡 Tips for Effective Debating</h2>
+
+            <div class="instruction-box">
+                <ol>
+                    <li><strong>Don't interrupt</strong> - Wait for others to finish before speaking</li>
+                    <li><strong>Stay respectful</strong> - Disagree with ideas, not people</li>
+                    <li><strong>Use evidence</strong> - Support claims with examples, statistics, or logical reasoning</li>
+                    <li><strong>Listen actively</strong> - Take notes on opposing arguments to respond effectively</li>
+                    <li><strong>Vary your language</strong> - Use different debate phrases throughout the discussion</li>
+                    <li><strong>Stay focused</strong> - Keep your arguments relevant to the motion</li>
+                    <li><strong>Be concise</strong> - Make your points clearly without rambling</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 12: Exercise 1.16 -->
+        <div class="slide">
+            <h2>📝 Exercise 1.16: coherent(ly), consistent(ly)</h2>
+
+            <div class="exercise">
+                <h3>Grammatical Rule:</h3>
+                <p><strong>Coherent/coherently</strong> = logically connected and easy to understand (refers to clarity and internal logic)</p>
+                <p><strong>Consistent/consistently</strong> = showing the same pattern or behavior over time (refers to reliability and repeatability)</p>
+                <p><em>Use coherent for logical structure; use consistent for repeated patterns or agreement with other findings.</em></p>
+            </div>
+
+            <div class="exercise-question" id="ex1-1">
+                <p><strong>1.</strong> This line of thinking is completely _______ with Sumaki [2015].</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex1-1', this, false)">coherent</div>
+                    <div class="choice" onclick="checkAnswer('ex1-1', this, true)">consistent</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex1-2">
+                <p><strong>2.</strong> The findings of the authors are not _______ and appear to differ from experiment to experiment.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex1-2', this, false)">coherent</div>
+                    <div class="choice" onclick="checkAnswer('ex1-2', this, true)">consistent</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Exercise 1.16 continued -->
+        <div class="slide">
+            <h2>📝 Exercise 1.16: coherent(ly), consistent(ly) (continued)</h2>
+
+            <div class="exercise-question" id="ex1-3">
+                <p><strong>3.</strong> There is no _______ structure to the paper, particularly the Introduction.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex1-3', this, true)">coherent</div>
+                    <div class="choice" onclick="checkAnswer('ex1-3', this, false)">consistent</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex1-4">
+                <p><strong>4.</strong> The patient was unable to express herself _______.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex1-4', this, true)">coherently</div>
+                    <div class="choice" onclick="checkAnswer('ex1-4', this, false)">consistently</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex1-5">
+                <p><strong>5.</strong> The predictions of religious sect leaders have been _______ wrong, yet despite this they have thousands of followers.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex1-5', this, false)">coherently</div>
+                    <div class="choice" onclick="checkAnswer('ex1-5', this, true)">consistently</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Exercise 5.2 -->
+        <div class="slide">
+            <h2>📝 Exercise 5.2: agree with, be in agreement with, match</h2>
+
+            <div class="exercise">
+                <h3>Grammatical Rule:</h3>
+                <p><strong>Agree with</strong> = express concordance (used with people agreeing with ideas, or data agreeing with findings)</p>
+                <p><strong>Be in agreement with</strong> = formal expression of concordance (more formal; typically used with findings/data)</p>
+                <p><strong>Match</strong> = correspond exactly (used for data, values, or patterns that correspond precisely)</p>
+                <p><em>Note: Agree takes the preposition with; match can be transitive (no preposition needed).</em></p>
+            </div>
+
+            <div class="exercise-question" id="ex2-1">
+                <p><strong>1.</strong> These findings _______ with the literature.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex2-1', this, false)">are agree</div>
+                    <div class="choice" onclick="checkAnswer('ex2-1', this, true)">are in agreement</div>
+                    <div class="choice" onclick="checkAnswer('ex2-1', this, false)">match</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex2-2">
+                <p><strong>2.</strong> Students were asked to express to what extent they _______ a series of alternative questions.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex2-2', this, true)">agreed with</div>
+                    <div class="choice" onclick="checkAnswer('ex2-2', this, false)">were in agreement with</div>
+                    <div class="choice" onclick="checkAnswer('ex2-2', this, false)">matched</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Exercise 5.2 continued -->
+        <div class="slide">
+            <h2>📝 Exercise 5.2 (continued)</h2>
+
+            <div class="exercise-question" id="ex2-3">
+                <p><strong>3.</strong> The data _______ with earlier findings by Smith et al.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex2-3', this, true)">agree</div>
+                    <div class="choice" onclick="checkAnswer('ex2-3', this, false)">in agreement</div>
+                    <div class="choice" onclick="checkAnswer('ex2-3', this, false)">match</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex2-4">
+                <p><strong>4.</strong> The first set of values _______ the second set perfectly.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex2-4', this, false)">agree</div>
+                    <div class="choice" onclick="checkAnswer('ex2-4', this, false)">in agreement</div>
+                    <div class="choice" onclick="checkAnswer('ex2-4', this, true)">match</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex2-5">
+                <p><strong>5.</strong> Does the current level of pharmacy practice _______ physicians' expectations?</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex2-5', this, false)">agree</div>
+                    <div class="choice" onclick="checkAnswer('ex2-5', this, true)">match</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Session 2 Intro -->
+        <div class="slide">
+            <h1>⬢ Session 2 ⬢</h1>
+            <h2>Active Listening and Clarifying</h2>
+
+            <div class="instruction-box">
+                <h3>🎯 Learning Objectives</h3>
+                <p>In this session, you will learn to:</p>
+                <ul>
+                    <li>Use active listening signals to show engagement</li>
+                    <li>Rephrase others' ideas accurately</li>
+                    <li>Ask for clarification effectively</li>
+                    <li>Enter conversations politely</li>
+                    <li>Buy time to think during discussions</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 2rem; text-align: center; font-size: 1.2rem;">
+                <em>"True communication is not just speaking, but understanding."</em>
+            </p>
+        </div>
+
+        <!-- Slide 17: Interactive Communication Phrases 1 -->
+        <div class="slide">
+            <h2>💬 Key Phrases for Interactive Communication</h2>
+
+            <div class="example-box">
+                <h4><strong>1. Active Listening Signals:</strong></h4>
+                <ul>
+                    <li>"I see..."</li>
+                    <li>"That's interesting..."</li>
+                    <li>"Right, so..."</li>
+                    <li>"Okay, I follow you..."</li>
+                    <li>"Mm-hmm, go on..."</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>2. Checking Understanding (Rephrasing):</strong></h4>
+                <ul>
+                    <li>"So what you're saying is..."</li>
+                    <li>"If I understand correctly, you mean..."</li>
+                    <li>"Let me see if I've got this right..."</li>
+                    <li>"In other words..."</li>
+                    <li>"So basically..."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 18: Interactive Communication Phrases 2 -->
+        <div class="slide">
+            <h2>💬 Key Phrases for Interactive Communication (continued)</h2>
+
+            <div class="example-box">
+                <h4><strong>3. Asking for Clarification:</strong></h4>
+                <ul>
+                    <li>"Could you clarify what you mean by...?"</li>
+                    <li>"What exactly do you mean when you say...?"</li>
+                    <li>"I'm not quite sure I follow. Could you explain...?"</li>
+                    <li>"Could you give me an example of...?"</li>
+                    <li>"Sorry, could you elaborate on that point?"</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>4. Politely Interrupting/Entering:</strong></h4>
+                <ul>
+                    <li>"Can I just jump in here for a moment?"</li>
+                    <li>"If I may add something..."</li>
+                    <li>"Sorry to interrupt, but..."</li>
+                    <li>"May I say something about that?"</li>
+                    <li>"Could I just mention that...?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 19: Interactive Communication Phrases 3 -->
+        <div class="slide">
+            <h2>💬 Key Phrases for Interactive Communication (final)</h2>
+
+            <div class="example-box">
+                <h4><strong>5. Returning to a Point:</strong></h4>
+                <ul>
+                    <li>"Going back to what you said earlier..."</li>
+                    <li>"To return to your previous point..."</li>
+                    <li>"I'd like to come back to something you mentioned..."</li>
+                    <li>"Earlier you mentioned... I'd like to explore that further."</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4><strong>6. Buying Time to Think:</strong></h4>
+                <ul>
+                    <li>"That's a good question. Let me think..."</li>
+                    <li>"Well, let me see..."</li>
+                    <li>"How can I put this...?"</li>
+                    <li>"That's an interesting point..."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 20: Activity 2 - The Pattern -->
+        <div class="slide">
+            <h1>🎯 Activity 2: Structured Pair Exchanges</h1>
+
+            <div class="activity-card">
+                <h3>The "Listen-Rephrase-Respond" Pattern:</h3>
+                <ol>
+                    <li><strong>Listen:</strong> Your partner speaks for 1-2 minutes on a topic</li>
+                    <li><strong>Rephrase:</strong> You summarize what they said using phrases like "So what you're saying is..." or "If I understand correctly..."</li>
+                    <li><strong>Respond:</strong> Your partner confirms or clarifies, then you give your perspective</li>
+                </ol>
+            </div>
+
+            <div class="instruction-box">
+                <h4>💡 Why this matters:</h4>
+                <p>Rephrasing ensures you understand before responding, prevents misunderstandings, and shows respect for your partner's ideas.</p>
+            </div>
+        </div>
+
+        <!-- Slide 21: Activity 2 - Practice Round -->
+        <div class="slide">
+            <h2>🎯 Activity 2: Phase 2 - Practice Round (5 minutes)</h2>
+
+            <div class="activity-card">
+                <h3>Topic:</h3>
+                <blockquote>"How do you typically use AI tools (like ChatGPT, translation apps, etc.) in your daily life?"</blockquote>
+
+                <h3>Instructions:</h3>
+                <ol>
+                    <li><strong>Partner A</strong> speaks for 90 seconds describing their AI usage</li>
+                    <li><strong>Partner B</strong> rephrases what they heard: "So if I understand correctly, you mainly use AI for... Is that right?"</li>
+                    <li><strong>Partner A</strong> confirms or clarifies</li>
+                    <li><strong>Switch roles</strong> and repeat</li>
+                </ol>
+            </div>
+
+            <div class="instruction-box">
+                <p><strong>Teacher Note:</strong> Circulate and listen for use of rephrasing phrases.</p>
+            </div>
+        </div>
+
+        <!-- Slide 22: Activity 2 - Main Exchange -->
+        <div class="slide">
+            <h2>🎯 Activity 2: Phase 3 - Main Exchange (25 minutes)</h2>
+
+            <div class="activity-card">
+                <h3>Structure for Each Round:</h3>
+                <ul>
+                    <li><strong>Speaker (3 minutes):</strong> Present your perspective on the topic</li>
+                    <li><strong>Listener:</strong> Use active listening signals ("I see," nodding, etc.)</li>
+                    <li><strong>Listener (1 minute):</strong> Rephrase the main points - "So basically, you're arguing that..."</li>
+                    <li><strong>Speaker:</strong> Confirm or clarify - "Exactly" or "Not quite, what I meant was..."</li>
+                    <li><strong>Discussion (4 minutes):</strong> Now both discuss the topic, building on each other's ideas</li>
+                </ul>
+
+                <p style="margin-top: 1rem;"><strong>Complete 3 rounds (approximately 8 minutes per round)</strong></p>
+            </div>
+        </div>
+
+        <!-- Slide 23: AI Topic Cards Round 1 -->
+        <div class="slide">
+            <h2>🎴 Round 1 Topics (Choose One)</h2>
+
+            <div class="activity-card">
+                <h4>Card A: AI in Education</h4>
+                <blockquote>"AI tools like ChatGPT are becoming common in universities. Some argue they help students learn more efficiently, while others claim they encourage academic dishonesty. What is your position on allowing students to use AI for assignments?"</blockquote>
+            </div>
+
+            <div class="activity-card">
+                <h4>Card B: AI and Employment</h4>
+                <blockquote>"As AI systems become more capable, they may replace humans in many jobs - from customer service to medical diagnosis. Should governments regulate AI development to protect employment, or should we embrace technological progress?"</blockquote>
+            </div>
+        </div>
+
+        <!-- Slide 24: AI Topic Cards Round 2 -->
+        <div class="slide">
+            <h2>🎴 Round 2 Topics (Choose One)</h2>
+
+            <div class="activity-card">
+                <h4>Card C: AI and Creativity</h4>
+                <blockquote>"AI can now generate art, music, and writing. Some people claim this democratizes creativity, while others argue it devalues human artists. Is AI-generated content 'real' art?"</blockquote>
+            </div>
+
+            <div class="activity-card">
+                <h4>Card D: AI Decision-Making</h4>
+                <blockquote>"AI systems are increasingly used to make important decisions (loan approvals, medical diagnoses, criminal sentencing). Should we trust algorithms to make these decisions, or should humans always have the final say?"</blockquote>
+            </div>
+        </div>
+
+        <!-- Slide 25: AI Topic Cards Round 3 -->
+        <div class="slide">
+            <h2>🎴 Round 3 Topics (Choose One)</h2>
+
+            <div class="activity-card">
+                <h4>Card E: AI and Privacy</h4>
+                <blockquote>"AI requires massive amounts of data to function effectively. Companies collect information about our behavior, preferences, and communications. Is the convenience of AI worth the loss of privacy?"</blockquote>
+            </div>
+
+            <div class="activity-card">
+                <h4>Card F: AI Regulation</h4>
+                <blockquote>"Some experts advocate for strict government regulation of AI development, while others believe innovation requires freedom from regulation. What approach would you recommend?"</blockquote>
+            </div>
+        </div>
+
+        <!-- Slide 26: Activity 2 - Self Assessment -->
+        <div class="slide">
+            <h2>✅ Activity 2: Self-Assessment Checklist</h2>
+
+            <div class="exercise">
+                <h3>Interactive Skills:</h3>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">I used active listening signals while my partner was speaking</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">I rephrased my partner's ideas accurately before responding</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">I asked for clarification when I didn't understand something</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">I entered the conversation politely without interrupting abruptly</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">I varied my language using different phrases from the list</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 27: Exercise 5.6 -->
+        <div class="slide">
+            <h2>📝 Exercise 5.6: argue, claim, pretend</h2>
+
+            <div class="exercise">
+                <h3>Grammatical Rule:</h3>
+                <p><strong>Argue</strong> = present reasons or evidence to support a position (followed by <em>that</em> clause)</p>
+                <p><strong>Claim</strong> = state something is true (often without complete proof; followed by <em>that</em> clause or <em>to</em> + infinitive)</p>
+                <p><strong>Pretend</strong> = act as if something is true when it is not (followed by <em>that</em> clause or <em>to</em> + infinitive)</p>
+            </div>
+
+            <div class="exercise-question" id="ex3-1">
+                <p><strong>1.</strong> We do not _______ to provide a complete solution to this problem.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex3-1', this, false)">argue</div>
+                    <div class="choice" onclick="checkAnswer('ex3-1', this, true)">claim</div>
+                    <div class="choice" onclick="checkAnswer('ex3-1', this, false)">pretend</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex3-2">
+                <p><strong>2.</strong> There is no point _______ that these problems are likely to disappear in the near future.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex3-2', this, false)">arguing</div>
+                    <div class="choice" onclick="checkAnswer('ex3-2', this, false)">claiming</div>
+                    <div class="choice" onclick="checkAnswer('ex3-2', this, true)">pretending</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 28: Exercise 5.6 continued -->
+        <div class="slide">
+            <h2>📝 Exercise 5.6 (continued)</h2>
+
+            <div class="exercise-question" id="ex3-3">
+                <p><strong>3.</strong> A child has no difficulty in _______ that a banana is a telephone.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex3-3', this, false)">arguing</div>
+                    <div class="choice" onclick="checkAnswer('ex3-3', this, false)">claiming</div>
+                    <div class="choice" onclick="checkAnswer('ex3-3', this, true)">pretending</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex3-4">
+                <p><strong>4.</strong> They _______ that we do not need a government, but that we should be self-governing.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex3-4', this, true)">argue</div>
+                    <div class="choice" onclick="checkAnswer('ex3-4', this, false)">claim</div>
+                    <div class="choice" onclick="checkAnswer('ex3-4', this, false)">pretend</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex3-5">
+                <p><strong>5.</strong> Kasamir refuses to romanticize the freedom fighter as a heroic rebel, _______ instead that freedom fighters themselves are fulfilling their natural duty.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex3-5', this, true)">arguing</div>
+                    <div class="choice" onclick="checkAnswer('ex3-5', this, false)">claiming</div>
+                    <div class="choice" onclick="checkAnswer('ex3-5', this, false)">pretending</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 29: Exercise 8.9 -->
+        <div class="slide">
+            <h2>📝 Exercise 8.9: Highlighting Drawbacks</h2>
+
+            <div class="exercise">
+                <h3>Grammatical Rule:</h3>
+                <p><strong>Nouns for problems:</strong> <em>shortcomings</em> (general deficiencies), <em>drawback</em> (specific disadvantage), <em>weakness</em> (lack of strength), <em>concern</em> (worry about validity)</p>
+                <p><strong>Adjectives for criticism:</strong> <em>appropriate</em> (suitable/unsuitable), <em>flawed</em> (containing errors), <em>misleading</em> (causing wrong conclusions), <em>speculative</em> (based on conjecture), <em>complicated</em> (unnecessarily complex)</p>
+            </div>
+
+            <p><strong>Word Bank:</strong> appropriate, complicated, concern, conjectures, drawback, flawed, misleading, shortcomings, speculative, weakness</p>
+
+            <div class="exercise-question" id="ex4-1">
+                <p><strong>1.</strong> The _______ of their method have been clearly recognized.</p>
+                <input type="text" id="input4-1" placeholder="Type your answer">
+                <button onclick="checkTextAnswer('ex4-1', 'input4-1', 'shortcomings')">Check Answer</button>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex4-2">
+                <p><strong>2.</strong> A serious _______ with this argument, however, is that…</p>
+                <input type="text" id="input4-2" placeholder="Type your answer">
+                <button onclick="checkTextAnswer('ex4-2', 'input4-2', ['concern', 'weakness'])">Check Answer</button>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 30: Exercise 8.9 continued -->
+        <div class="slide">
+            <h2>📝 Exercise 8.9 (continued)</h2>
+
+            <div class="exercise-question" id="ex4-3">
+                <p><strong>3.</strong> Their approach is not _______ for those kinds of patients.</p>
+                <input type="text" id="input4-3" placeholder="Type your answer">
+                <button onclick="checkTextAnswer('ex4-3', 'input4-3', 'appropriate')">Check Answer</button>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex4-4">
+                <p><strong>4.</strong> Their experiments were _______ by the fact that they were almost impossible to replicate.</p>
+                <input type="text" id="input4-4" placeholder="Type your answer">
+                <button onclick="checkTextAnswer('ex4-4', 'input4-4', ['flawed', 'complicated'])">Check Answer</button>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex4-5">
+                <p><strong>5.</strong> Such a _______ assumption can lead to serious consequences.</p>
+                <input type="text" id="input4-5" placeholder="Type your answer">
+                <button onclick="checkTextAnswer('ex4-5', 'input4-5', ['speculative', 'misleading'])">Check Answer</button>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 31: Session 3 Intro -->
+        <div class="slide">
+            <h1>⬢ Session 3 ⬢</h1>
+            <h2>Prompt Engineering for Academic English</h2>
+
+            <div class="instruction-box">
+                <h3>🎯 Learning Objectives</h3>
+                <p>In this session, you will learn to:</p>
+                <ul>
+                    <li>Construct effective prompts for AI tools</li>
+                    <li>Practice precise academic language and question formation</li>
+                    <li>Use four key components of prompt construction</li>
+                    <li>Collaborate with AI and evaluate responses critically</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 2rem; text-align: center; font-size: 1.2rem;">
+                <em>"Mastering prompts is mastering the art of asking the right questions."</em>
+            </p>
+        </div>
+
+        <!-- Slide 32: Prompt Components -->
+        <div class="slide">
+            <h2>🔮 Four Key Components of Effective Prompts</h2>
+
+            <div class="activity-card">
+                <h3>1. Context Setting</h3>
+                <p>Establish the situation or background</p>
+                <ul>
+                    <li>"I am a [role] working on [topic]..."</li>
+                    <li>"Given that [context], I need to..."</li>
+                    <li>"In the context of [field/situation]..."</li>
+                </ul>
+            </div>
+
+            <div class="activity-card">
+                <h3>2. Task Definition</h3>
+                <p>State clearly what you want</p>
+                <ul>
+                    <li>"Explain the relationship between X and Y"</li>
+                    <li>"Compare and contrast A and B"</li>
+                    <li>"Analyze the implications of..."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 33: Prompt Components continued -->
+        <div class="slide">
+            <h2>🔮 Four Key Components (continued)</h2>
+
+            <div class="activity-card">
+                <h3>3. Constraints/Parameters</h3>
+                <p>Specify requirements (length, style, format)</p>
+                <ul>
+                    <li>"Please provide [number] examples/points"</li>
+                    <li>"Keep the response to approximately [length]"</li>
+                    <li>"Use language appropriate for [level/audience]"</li>
+                </ul>
+            </div>
+
+            <div class="activity-card">
+                <h3>4. Output Format</h3>
+                <p>Describe how you want the response structured</p>
+                <ul>
+                    <li>"Present your answer in the form of..."</li>
+                    <li>"Structure your response as..."</li>
+                    <li>"Organize the information into..."</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 34: Prompt Examples -->
+        <div class="slide">
+            <h2>✅ Good vs Bad Prompts</h2>
+
+            <div class="example-box" style="border-color: #ff0066;">
+                <h4>❌ Weak Prompt:</h4>
+                <p>"Explain climate change"</p>
+                <p style="color: #ff6699;"><em>Too vague, no context, no constraints, no format specified</em></p>
+            </div>
+
+            <div class="example-box" style="border-color: #00ff88;">
+                <h4>✅ Strong Prompt:</h4>
+                <p>"I am preparing for a presentation on environmental science. Explain the main causes of climate change, focusing on anthropogenic factors. Please provide 4-5 key causes with brief explanations (2-3 sentences each). Structure your response as a numbered list."</p>
+                <p style="color: #88ffaa;"><em>Has context, clear task, constraints, and format!</em></p>
+            </div>
+        </div>
+
+        <!-- Slide 35: Activity 3 Instructions -->
+        <div class="slide">
+            <h1>🧙 Activity 3: Practice Building Prompts</h1>
+
+            <div class="instruction-box">
+                <h3>Your Task:</h3>
+                <p>For each academic scenario below, construct a complete, effective prompt using all four components.</p>
+
+                <p style="margin-top: 1rem;"><strong>Scenario 1:</strong> You need to understand the difference between classical and operant conditioning for your psychology exam.</p>
+
+                <p style="margin-top: 1rem;"><strong>Work with a partner or small group to:</strong></p>
+                <ol>
+                    <li>Identify what context you should provide</li>
+                    <li>Define the specific task clearly</li>
+                    <li>Add appropriate constraints</li>
+                    <li>Specify the desired output format</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 36: Exercise 5.10 -->
+        <div class="slide">
+            <h2>📝 Exercise 5.10: assume, hypothesize, suppose</h2>
+
+            <div class="exercise">
+                <h3>Grammatical Rule:</h3>
+                <p><strong>Assume</strong> = accept something as true without proof (often used for background knowledge)</p>
+                <p><strong>Hypothesize</strong> = propose a testable scientific theory (most formal; followed by <em>that</em> clause)</p>
+                <p><strong>Suppose</strong> = imagine a scenario for argument's sake (less formal; can use subjunctive)</p>
+            </div>
+
+            <div class="exercise-question" id="ex5-1">
+                <p><strong>1.</strong> Although language expertise has been _______ to be highest in bilingual children, it has never actually been proved.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex5-1', this, true)">assumed</div>
+                    <div class="choice" onclick="checkAnswer('ex5-1', this, false)">hypothesized</div>
+                    <div class="choice" onclick="checkAnswer('ex5-1', this, false)">supposed</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex5-2">
+                <p><strong>2.</strong> In this chapter it is _______ that the reader is familiar with…</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex5-2', this, true)">assumed</div>
+                    <div class="choice" onclick="checkAnswer('ex5-2', this, false)">hypothesized</div>
+                    <div class="choice" onclick="checkAnswer('ex5-2', this, false)">supposed</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 37: Exercise 5.10 continued -->
+        <div class="slide">
+            <h2>📝 Exercise 5.10 (continued)</h2>
+
+            <div class="exercise-question" id="ex5-3">
+                <p><strong>3.</strong> In the literature it has been _______ that abnormalities in white matter pathways may be a fundamental cause of…</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex5-3', this, false)">assumed</div>
+                    <div class="choice" onclick="checkAnswer('ex5-3', this, true)">hypothesized</div>
+                    <div class="choice" onclick="checkAnswer('ex5-3', this, false)">supposed</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex5-4">
+                <p><strong>4.</strong> For this purpose let us _______ that we have two systems, I and II, which we permit to interact.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex5-4', this, false)">assume</div>
+                    <div class="choice" onclick="checkAnswer('ex5-4', this, false)">hypothesize</div>
+                    <div class="choice" onclick="checkAnswer('ex5-4', this, true)">suppose</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex5-5">
+                <p><strong>5.</strong> We had _______ that patients would automatically wish to be treated. In reality…</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex5-5', this, true)">assumed</div>
+                    <div class="choice" onclick="checkAnswer('ex5-5', this, false)">hypothesized</div>
+                    <div class="choice" onclick="checkAnswer('ex5-5', this, false)">supposed</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 38: Exercise 5.35 -->
+        <div class="slide">
+            <h2>📝 Exercise 5.35: propose, recommend, suggest</h2>
+
+            <div class="exercise">
+                <h3>Grammatical Rule:</h3>
+                <p><strong>Propose</strong> = put forward a formal plan or theory (most formal; often in passive voice)</p>
+                <p><strong>Recommend</strong> = advise a specific action based on expertise (followed by <em>that</em> + subjunctive)</p>
+                <p><strong>Suggest</strong> = offer an idea tentatively (followed by <em>that</em> + subjunctive, or gerund)</p>
+                <p><em>Note: All three can be followed by the subjunctive mood (e.g., "I suggest that he be treated").</em></p>
+            </div>
+
+            <div class="exercise-question" id="ex6-1">
+                <p><strong>1.</strong> Such a mechanism has been _______ as an explanation for the discrepant results.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex6-1', this, true)">proposed</div>
+                    <div class="choice" onclick="checkAnswer('ex6-1', this, false)">recommended</div>
+                    <div class="choice" onclick="checkAnswer('ex6-1', this, false)">suggested</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 39: Exercise 5.35 continued -->
+        <div class="slide">
+            <h2>📝 Exercise 5.35 (continued)</h2>
+
+            <div class="exercise-question" id="ex6-2">
+                <p><strong>2.</strong> I _______ that this paper be published without further revision.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex6-2', this, false)">propose</div>
+                    <div class="choice" onclick="checkAnswer('ex6-2', this, true)">recommend</div>
+                    <div class="choice" onclick="checkAnswer('ex6-2', this, false)">suggest</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex6-3">
+                <p><strong>3.</strong> The results will be examined, and additional research regarding the methodology will be _______.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex6-3', this, true)">proposed</div>
+                    <div class="choice" onclick="checkAnswer('ex6-3', this, false)">recommended</div>
+                    <div class="choice" onclick="checkAnswer('ex6-3', this, true)">suggested</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="exercise-question" id="ex6-4">
+                <p><strong>4.</strong> I _______, although this is my subjective opinion, that the authors could expand their literature review.</p>
+                <div class="choice-group">
+                    <div class="choice" onclick="checkAnswer('ex6-4', this, false)">propose</div>
+                    <div class="choice" onclick="checkAnswer('ex6-4', this, false)">recommend</div>
+                    <div class="choice" onclick="checkAnswer('ex6-4', this, true)">suggest</div>
+                </div>
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+        <!-- Slide 40: Activity 4 Instructions -->
+        <div class="slide">
+            <h1>🤖 Activity 4: Collaborative AI Discussion</h1>
+
+            <div class="activity-card">
+                <h3>Phase 1: Collaborative Prompt Construction (10 minutes)</h3>
+                <ol>
+                    <li>Choose a topic card from the next slides</li>
+                    <li>Work together to construct an effective prompt with all four components</li>
+                    <li>Each group member should review and suggest improvements</li>
+                    <li>Submit your prompt to the AI and save the response</li>
+                </ol>
+            </div>
+
+            <div class="activity-card">
+                <h3>Phase 2: Response Analysis and Discussion (15 minutes)</h3>
+                <ol>
+                    <li><strong>Individual Reading (2 min):</strong> Each person reads the response silently</li>
+                    <li><strong>Rephrasing Exercise (3 min):</strong> Take turns rephrasing the main points</li>
+                    <li><strong>Critical Evaluation (10 min):</strong> Discuss as a group:
+                        <ul>
+                            <li>Is the information clear and accurate?</li>
+                            <li>What assumptions did the AI make?</li>
+                            <li>How could we improve our prompt?</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 41: Activity 4 Phase 3 -->
+        <div class="slide">
+            <h2>🤖 Activity 4: Phase 3 & 4</h2>
+
+            <div class="activity-card">
+                <h3>Phase 3: Follow-up Prompting (10 minutes)</h3>
+                <p>Construct 2-3 follow-up prompts using these strategies:</p>
+                <ul>
+                    <li><strong>Asking for Clarification:</strong> "Could you clarify what you mean by [specific term]?"</li>
+                    <li><strong>Requesting Elaboration:</strong> "Could you elaborate on [specific aspect]?"</li>
+                    <li><strong>Asking for Examples:</strong> "Could you give me a concrete example of [concept]?"</li>
+                    <li><strong>Challenging/Probing:</strong> "What evidence supports this claim?"</li>
+                </ul>
+            </div>
+
+            <div class="activity-card">
+                <h3>Phase 4: Group Presentation (5 minutes)</h3>
+                <p>Each group briefly shares:</p>
+                <ul>
+                    <li>Your topic and initial prompt</li>
+                    <li>One interesting thing you learned from the AI</li>
+                    <li>One challenge you encountered</li>
+                    <li>One way you improved your prompting</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 42: Topic Cards 1-2 -->
+        <div class="slide">
+            <h2>🎴 Activity 4: Topic Cards</h2>
+
+            <div class="activity-card">
+                <h4>Card 1: Scientific Concepts</h4>
+                <p><strong>Topic:</strong> The concept of "herd immunity" in epidemiology</p>
+                <p><strong>Task:</strong> Create a prompt that helps you understand this concept well enough to explain it to other students. Include a request for both the scientific explanation and practical examples.</p>
+            </div>
+
+            <div class="activity-card">
+                <h4>Card 2: Comparing Theories</h4>
+                <p><strong>Topic:</strong> Comparing nature vs. nurture in human development</p>
+                <p><strong>Task:</strong> Create a prompt that asks for a balanced comparison. Request specific examples from research and ask for the AI to present both perspectives fairly.</p>
+            </div>
+        </div>
+
+        <!-- Slide 43: Topic Cards 3-4 -->
+        <div class="slide">
+            <h2>🎴 Activity 4: Topic Cards (continued)</h2>
+
+            <div class="activity-card">
+                <h4>Card 3: Problem-Solving</h4>
+                <p><strong>Topic:</strong> Strategies for reducing plastic waste in universities</p>
+                <p><strong>Task:</strong> Create a prompt that generates practical, evidence-based solutions. Ask for specific proposals with potential drawbacks and benefits of each.</p>
+            </div>
+
+            <div class="activity-card">
+                <h4>Card 4: Technical Explanation</h4>
+                <p><strong>Topic:</strong> How machine learning algorithms learn from data</p>
+                <p><strong>Task:</strong> Create a prompt requesting an explanation appropriate for someone without a computer science background. Ask for a step-by-step breakdown with analogies.</p>
+            </div>
+        </div>
+
+        <!-- Slide 44: Topic Cards 5-6 -->
+        <div class="slide">
+            <h2>🎴 Activity 4: Topic Cards (final)</h2>
+
+            <div class="activity-card">
+                <h4>Card 5: Ethical Dilemma</h4>
+                <p><strong>Topic:</strong> The ethics of gene editing in humans (CRISPR technology)</p>
+                <p><strong>Task:</strong> Create a prompt that explores multiple ethical perspectives. Request arguments from different viewpoints with supporting reasoning.</p>
+            </div>
+
+            <div class="activity-card">
+                <h4>Card 6: Historical Analysis</h4>
+                <p><strong>Topic:</strong> The impact of the Industrial Revolution on social structures</p>
+                <p><strong>Task:</strong> Create a prompt that asks for analysis of both positive and negative impacts. Request specific historical examples and connection to modern society.</p>
+            </div>
+        </div>
+
+        <!-- Slide 45: Final Reflection -->
+        <div class="slide">
+            <h1>🔮 Final Reflection & Key Takeaways</h1>
+
+            <div class="instruction-box">
+                <h3>Reflect on your learning:</h3>
+                <ul>
+                    <li>Which debate phrases felt most natural to you?</li>
+                    <li>How did rephrasing help improve your understanding in Activity 2?</li>
+                    <li>What makes a prompt effective vs. ineffective?</li>
+                    <li>How can you apply these interactive skills in your oral exam?</li>
+                </ul>
+            </div>
+
+            <div class="activity-card">
+                <h3>📚 Remember:</h3>
+                <ul>
+                    <li>Academic discussion is about <strong>respectful exchange of ideas</strong></li>
+                    <li>Active listening shows respect and prevents misunderstandings</li>
+                    <li>Clear, precise language helps both humans and AI understand you better</li>
+                    <li>Practice these skills regularly to build confidence</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 46: Resources & Homework -->
+        <div class="slide">
+            <h1>📖 Additional Resources & Practice</h1>
+
+            <div class="instruction-box">
+                <h3>For further practice:</h3>
+                <ul>
+                    <li>Review the <strong>Supplementary Exercises.md</strong> file in the Week 6 folder</li>
+                    <li>Practice the debate phrases with classmates outside of class</li>
+                    <li>Try the Listen-Rephrase-Respond pattern in everyday conversations</li>
+                    <li>Experiment with prompt construction for your own academic work</li>
+                </ul>
+            </div>
+
+            <div class="activity-card">
+                <h3>🎯 Homework Suggestion:</h3>
+                <p>Create 3 effective prompts for topics you're studying in other courses. Share them with the class next week and discuss which components made them effective.</p>
+            </div>
+
+            <p style="text-align: center; margin-top: 3rem; font-size: 1.5rem; color: #ff00ff;">
+                <strong>Thank you for your participation!</strong><br>
+                <em style="color: #00ff88;">May your words shape reality, and your discussions transcend dimensions. 🔮✨</em>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="nav-buttons">
+        <button onclick="previousSlide()">◄ Previous</button>
+        <button onclick="nextSlide()">Next ►</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+            slides[currentSlide - 1].classList.add('active');
+            slides[currentSlide - 1].scrollTop = 0;
+            document.getElementById('currentSlide').textContent = currentSlide;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Answer checking for multiple choice
+        function checkAnswer(questionId, element, isCorrect) {
+            const question = document.getElementById(questionId);
+            const choices = question.querySelectorAll('.choice');
+            const feedbackArea = question.querySelector('.feedback-area');
+
+            // Remove previous feedback
+            feedbackArea.innerHTML = '';
+
+            // Remove previous styling
+            choices.forEach(choice => {
+                choice.classList.remove('correct', 'incorrect');
+            });
+
+            // Add styling to clicked choice
+            if (isCorrect) {
+                element.classList.add('correct');
+                feedbackArea.innerHTML = '<div class="feedback correct">✓ Correct! Well done!</div>';
+            } else {
+                element.classList.add('incorrect');
+                feedbackArea.innerHTML = '<div class="feedback incorrect">✗ Not quite. Try again!</div>';
+            }
+        }
+
+        // Answer checking for text input
+        function checkTextAnswer(questionId, inputId, correctAnswers) {
+            const question = document.getElementById(questionId);
+            const input = document.getElementById(inputId);
+            const feedbackArea = question.querySelector('.feedback-area');
+            const userAnswer = input.value.trim().toLowerCase();
+
+            // Handle both single answer and multiple possible answers
+            const answers = Array.isArray(correctAnswers) ? correctAnswers : [correctAnswers];
+            const isCorrect = answers.some(answer => answer.toLowerCase() === userAnswer);
+
+            feedbackArea.innerHTML = '';
+
+            if (isCorrect) {
+                feedbackArea.innerHTML = '<div class="feedback correct">✓ Correct! Well done!</div>';
+                input.style.borderColor = '#00ff88';
+            } else {
+                const answerList = answers.length > 1 ?
+                    `Possible answers: ${answers.join(', ')}` :
+                    `The correct answer is: ${answers[0]}`;
+                feedbackArea.innerHTML = `<div class="feedback incorrect">✗ Not quite. ${answerList}</div>`;
+                input.style.borderColor = '#ff0066';
+            }
+        }
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
